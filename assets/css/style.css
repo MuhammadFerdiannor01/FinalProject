@@ -1,0 +1,617 @@
+/* =====================================================
+   style.css - gaya halaman visitor (Beranda, Kamar, Detail)
+   ===================================================== */
+
+
+/* ===== [UMUM] Variabel warna dan dasar ===== */
+:root {
+  --teal: #0f3d3e;
+  --teal-soft: #1d6b68;
+  --mist: #eef4f3;
+  --sun: #f2b632;
+  --ink: #17282a;
+  --line: #cfdedc;
+  --radius: 14px;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--mist);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  color: var(--teal);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 4vw, 1.8rem);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p + p {
+  margin-top: .5rem;
+}
+
+a {
+  color: var(--teal-soft);
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1100px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+
+/* ===== [UMUM] Header dan navigasi ===== */
+.site-header {
+  background: var(--teal);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 0;
+}
+
+.brand {
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(.95rem, 2.6vw, 1.3rem);
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: .25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.nav li {
+  margin-bottom: 0;
+}
+
+.nav a:not(.brand) {
+  display: block;
+  color: #d6e8e6;
+  padding: .45rem .85rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"],
+.nav a:not(.brand):hover {
+  background: var(--sun);
+  color: var(--teal);
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #5f8e8b;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Tiga garis hamburger */
+.garis {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform .25s, opacity .25s;
+}
+
+/* Saat menu terbuka, hamburger berubah jadi tanda silang (X) */
+.menu-btn[aria-expanded="true"] .garis:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] .garis:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn[aria-expanded="true"] .garis:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Tampilan HP: menu jadi tombol */
+@media (max-width: 900px) {
+  .nav {
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .menu-btn {
+    display: flex;
+    flex-shrink: 0;
+    order: -1;
+  }
+
+  .brand {
+    align-self: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--teal);
+    padding: .5rem 4% 1rem;
+  }
+
+  .nav ul.open {
+    display: flex;
+  }
+}
+
+
+/* ===== [HALAMAN INI] Tombol ===== */
+.btn {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--teal);
+  font: 600 1rem var(--font-head);
+  padding: .75rem 1.4rem;
+  border: 2px solid var(--sun);
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ffc94d;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #8fb5b2;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+
+/* ===== [HALAMAN INI] Hero (bagian paling atas) ===== */
+.hero {
+  background:
+    linear-gradient(rgba(15, 61, 62, .85), rgba(15, 61, 62, .85)),
+    url("../img/hero.jpg") center / cover;
+  color: #d6e8e6;
+  padding: clamp(2.5rem, 8vw, 4.5rem) 0;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  color: var(--sun);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .85rem;
+  margin-bottom: .75rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+.keytag {
+  position: relative;
+  background: var(--sun);
+  color: var(--teal);
+  border-radius: 26px;
+  padding: 3.2rem 1.5rem 2rem;
+  text-align: center;
+  transform: rotate(-4deg);
+  display: flex;
+  flex-direction: column;
+  max-width: 300px;
+  justify-self: center;
+}
+
+.keytag::before {
+  content: "";
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.keytag-price {
+  font: 700 clamp(1.7rem, 5vw, 2.2rem) var(--font-head);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+
+/* ===== [HALAMAN INI] Seksi ===== */
+.section {
+  padding: clamp(2.25rem, 7vw, 3.5rem) 0;
+}
+
+.section-sub {
+  color: #50676a;
+  margin: -1rem 0 1.75rem;
+}
+
+
+/* ===== [HALAMAN INI] Seksi berlatar beda ===== */
+.section-alt {
+  background: #e0ecea;
+}
+
+
+/* ===== [HALAMAN INI] Grid kartu ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+
+/* ===== [HALAMAN INI] Kartu kamar (gaya tag kunci) ===== */
+.room {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.room:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 61, 62, .12);
+}
+
+.room::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mist);
+  border: 2px solid var(--line);
+}
+
+.type {
+  color: var(--teal-soft);
+  font-weight: 600;
+}
+
+.price {
+  font: 700 1.7rem var(--font-head);
+  color: var(--teal);
+  margin: .5rem 0;
+}
+
+.price small {
+  font: 400 .9rem "Nunito Sans", sans-serif;
+  color: #50676a;
+}
+
+.room ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.room li {
+  margin-bottom: .4rem;
+}
+
+.room li::before {
+  content: "\2713\00a0";
+  color: var(--teal-soft);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: .2rem .8rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.tersedia {
+  background: #d3f0dc;
+  color: #1b6a39;
+}
+
+.terisi {
+  background: #e4e7e7;
+  color: #5a6668;
+}
+
+
+/* ===== [HALAMAN INI] Tombol lihat semua ===== */
+.more {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+
+/* ===== [HALAMAN INI] Judul halaman ===== */
+.page-title {
+  background:
+    linear-gradient(rgba(15, 61, 62, .85), rgba(15, 61, 62, .85)),
+    url("../img/hero.jpg") center / cover;
+  color: #d6e8e6;
+  padding: clamp(2.5rem, 8vw, 4.5rem) 0;
+}
+
+.page-title h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 1rem;
+}
+
+.breadcrumb {
+  font-size: .9rem;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  color: var(--sun);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== [HALAMAN INI] Foto kamar ===== */
+.foto-kamar {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--teal-soft);
+}
+
+.foto-kamar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s;
+}
+
+.foto-kamar:hover img {
+  transform: scale(1.06);
+}
+
+.tanpa-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+  color: #d6e8e6;
+  font-size: .9rem;
+}
+
+.link-detail {
+  margin-left: .75rem;
+  font-weight: 600;
+}
+
+
+/* ===== [HALAMAN INI] Filter tipe kamar ===== */
+.filter-label {
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
+.filter {
+  display: inline-block;
+  background: #fff;
+  color: var(--teal);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  text-decoration: none;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.filter:hover {
+  background: var(--mist);
+  border-color: var(--teal-soft);
+}
+
+.filter.active {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+.filter-count {
+  color: #50676a;
+  font-size: .95rem;
+  margin-bottom: 1.25rem;
+}
+
+
+/* ===== [HALAMAN INI] Detail kamar ===== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 5vw, 3rem);
+}
+
+.foto-besar {
+  background: var(--teal-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.foto-besar img {
+  width: 100%;
+  display: block;
+}
+
+.judul-fasilitas {
+  margin-top: 1.25rem;
+  font-size: 1.3rem;
+  margin-bottom: .5rem;
+}
+
+.checks {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.checks li {
+  margin-bottom: .4rem;
+}
+
+.checks li::before {
+  content: "\2713\00a0";
+  color: var(--teal-soft);
+  font-weight: 700;
+}
+
+.kosong {
+  padding: 2rem;
+  background: #fff;
+  border-radius: var(--radius);
+  text-align: center;
+  color: #50676a;
+}
+
+@media (max-width: 900px) {
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+
+/* ===== [UMUM] Footer ===== */
+.site-footer {
+  background: var(--teal);
+  color: #d6e8e6;
+  padding: 2.5rem 0 1rem;
+}
+
+.site-footer strong {
+  color: #fff;
+}
+
+.site-footer h3 {
+  color: #fff;
+  font-size: 1.05rem;
+  margin-bottom: .5rem;
+}
+
+.site-footer a {
+  color: var(--sun);
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+address {
+  font-style: normal;
+}
+
+.copy {
+  text-align: center;
+  font-size: .85rem;
+  margin-top: 2rem;
+  opacity: .75;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}
